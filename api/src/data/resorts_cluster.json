@@ -1,0 +1,423 @@
+[
+    {
+        "id": "africa_india_kenya",
+        "state": "Kenya",
+        "region": "Africa India",
+        "resorts_count": 1,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": -1.2696108853866115,
+            "longitude": 36.81106464655361
+        }
+    },
+    {
+        "id": "asia_india_bhutan",
+        "state": "Bhutan",
+        "region": "Asia India",
+        "resorts_count": 4,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 27.31027992685379,
+            "longitude": 89.58234300000001
+        }
+    },
+    {
+        "id": "asia_india_cambodia",
+        "state": "Cambodia",
+        "region": "Asia India",
+        "resorts_count": 2,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 12.466971449019173,
+            "longitude": 104.3834761197852
+        }
+    },
+    {
+        "id": "asia_india_indonesia",
+        "state": "Indonesia",
+        "region": "Asia India",
+        "resorts_count": 1,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 8.8071497910645,
+            "longitude": 115.22825584232783
+        }
+    },
+    {
+        "id": "asia_india_malaysia",
+        "state": "Malaysia",
+        "region": "Asia India",
+        "resorts_count": 1,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 3.1491626,
+            "longitude": 101.7065391
+        }
+    },
+    {
+        "id": "asia_india_maldives",
+        "state": "Maldives",
+        "region": "Asia India",
+        "resorts_count": 1,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 3.904548,
+            "longitude": 73.475329
+        }
+    },
+    {
+        "id": "asia_india_nepal",
+        "state": "Nepal",
+        "region": "Asia India",
+        "resorts_count": 1,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 27.70149,
+            "longitude": 85.29165
+        }
+    },
+    {
+        "id": "asia_india_sri_lanka",
+        "state": "Sri Lanka",
+        "region": "Asia India",
+        "resorts_count": 1,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 6.8334616,
+            "longitude": 79.8616303
+        }
+    },
+    {
+        "id": "asia_india_thailand",
+        "state": "Thailand",
+        "region": "Asia India",
+        "resorts_count": 9,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 11.550335797772329,
+            "longitude": 99.46147140943434
+        }
+    },
+    {
+        "id": "asia_india_united_arab_emirates",
+        "state": "United Arab Emirates",
+        "region": "Asia India",
+        "resorts_count": 3,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 24.961142364137512,
+            "longitude": 55.03671283263122
+        }
+    },
+    {
+        "id": "asia_india_vietnam",
+        "state": "Vietnam",
+        "region": "Asia India",
+        "resorts_count": 5,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 16.17749218843009,
+            "longitude": 107.4081517354449
+        }
+    },
+    {
+        "id": "east_india_assam",
+        "state": "Assam",
+        "region": "East India",
+        "resorts_count": 1,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 26.577457,
+            "longitude": 93.042999
+        }
+    },
+    {
+        "id": "east_india_bihar",
+        "state": "Bihar",
+        "region": "East India",
+        "resorts_count": 1,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 24.717168695517273,
+            "longitude": 84.99735326931474
+        }
+    },
+    {
+        "id": "east_india_meghalaya",
+        "state": "Meghalaya",
+        "region": "East India",
+        "resorts_count": 1,
+        "centroid": null
+    },
+    {
+        "id": "east_india_sikkim",
+        "state": "Sikkim",
+        "region": "East India",
+        "resorts_count": 4,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 27.32779949251851,
+            "longitude": 88.50139622141273
+        }
+    },
+    {
+        "id": "europe_india_finland",
+        "state": "Finland",
+        "region": "Europe India",
+        "resorts_count": 7,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 63.26375814285715,
+            "longitude": 26.51115228571428
+        }
+    },
+    {
+        "id": "europe_india_georgia",
+        "state": "Georgia",
+        "region": "Europe India",
+        "resorts_count": 1,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 41.684218,
+            "longitude": 44.835389
+        }
+    },
+    {
+        "id": "europe_india_spain",
+        "state": "Spain",
+        "region": "Europe India",
+        "resorts_count": 4,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 27.78945,
+            "longitude": 15.715200000000001
+        }
+    },
+    {
+        "id": "europe_india_sweden",
+        "state": "Sweden",
+        "region": "Europe India",
+        "resorts_count": 2,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 63.3976964,
+            "longitude": 13.0757773
+        }
+    },
+    {
+        "id": "north_india_himachal_pradesh",
+        "state": "Himachal Pradesh",
+        "region": "North India",
+        "resorts_count": 7,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 31.633971828571426,
+            "longitude": 77.0692444857143
+        }
+    },
+    {
+        "id": "north_india_jammu_and_kashmir",
+        "state": "Jammu and Kashmir",
+        "region": "North India",
+        "resorts_count": 3,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 34.10405565786024,
+            "longitude": 74.86612678374114
+        }
+    },
+    {
+        "id": "north_india_ladakh",
+        "state": "Ladakh",
+        "region": "North India",
+        "resorts_count": 1,
+        "centroid": null
+    },
+    {
+        "id": "north_india_punjab",
+        "state": "Punjab",
+        "region": "North India",
+        "resorts_count": 1,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 31.666339986723596,
+            "longitude": 74.8626215631261
+        }
+    },
+    {
+        "id": "north_india_uttar_pradesh",
+        "state": "Uttar Pradesh",
+        "region": "North India",
+        "resorts_count": 2,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 26.966841343123185,
+            "longitude": 80.14196601957505
+        }
+    },
+    {
+        "id": "north_india_uttarakhand",
+        "state": "Uttarakhand",
+        "region": "North India",
+        "resorts_count": 8,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 29.861313833333337,
+            "longitude": 79.03786233333334
+        }
+    },
+    {
+        "id": "south_india_andaman_and_nicobar_islands",
+        "state": "Andaman and Nicobar Islands",
+        "region": "South India",
+        "resorts_count": 3,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 11.823323666666667,
+            "longitude": 92.92568633333333
+        }
+    },
+    {
+        "id": "south_india_andhra_pradesh",
+        "state": "Andhra Pradesh",
+        "region": "South India",
+        "resorts_count": 2,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 15.0395195,
+            "longitude": 80.6127615
+        }
+    },
+    {
+        "id": "south_india_karnataka",
+        "state": "Karnataka",
+        "region": "South India",
+        "resorts_count": 5,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 13.062457799999999,
+            "longitude": 76.4271134
+        }
+    },
+    {
+        "id": "south_india_kerala",
+        "state": "Kerala",
+        "region": "South India",
+        "resorts_count": 10,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 9.814921723185062,
+            "longitude": 76.62465569966923
+        }
+    },
+    {
+        "id": "south_india_lakshadweep",
+        "state": "Lakshadweep",
+        "region": "South India",
+        "resorts_count": 1,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 10.946022,
+            "longitude": 72.317573
+        }
+    },
+    {
+        "id": "south_india_madhya_pradesh",
+        "state": "Madhya Pradesh",
+        "region": "South India",
+        "resorts_count": 1,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 23.823,
+            "longitude": 80.827
+        }
+    },
+    {
+        "id": "south_india_puducherry",
+        "state": "Puducherry",
+        "region": "South India",
+        "resorts_count": 1,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 11.805556,
+            "longitude": 79.796981
+        }
+    },
+    {
+        "id": "south_india_tamil_nadu",
+        "state": "Tamil Nadu",
+        "region": "South India",
+        "resorts_count": 5,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 11.095954208227152,
+            "longitude": 76.91711977336827
+        }
+    },
+    {
+        "id": "west_india_daman_and_diu",
+        "state": "Daman and Diu",
+        "region": "West India",
+        "resorts_count": 5,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 20.550586075,
+            "longitude": 71.8870142
+        }
+    },
+    {
+        "id": "west_india_goa",
+        "state": "Goa",
+        "region": "West India",
+        "resorts_count": 16,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 15.509484199349238,
+            "longitude": 73.84344298977996
+        }
+    },
+    {
+        "id": "west_india_gujarat",
+        "state": "Gujarat",
+        "region": "West India",
+        "resorts_count": 6,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 22.04612849182483,
+            "longitude": 71.73238758779985
+        }
+    },
+    {
+        "id": "west_india_madhya_pradesh",
+        "state": "Madhya Pradesh",
+        "region": "West India",
+        "resorts_count": 2,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 23.574214,
+            "longitude": 80.202192
+        }
+    },
+    {
+        "id": "west_india_maharashtra",
+        "state": "Maharashtra",
+        "region": "West India",
+        "resorts_count": 12,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 18.177776457512994,
+            "longitude": 73.5758254651855
+        }
+    },
+    {
+        "id": "west_india_rajasthan",
+        "state": "Rajasthan",
+        "region": "West India",
+        "resorts_count": 13,
+        "centroid": {
+            "@type": "GeoCoordinates",
+            "latitude": 26.030719921913082,
+            "longitude": 74.45892375925305
+        }
+    }
+]

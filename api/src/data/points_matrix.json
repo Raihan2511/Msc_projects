@@ -1,0 +1,80 @@
+{
+  "room_costs": {
+    "premium": {
+      "purple": {
+        "hotel_unit": 225,
+        "std_room": 250,
+        "studio": 321,
+        "1_bedroom": 453,
+        "2_bedroom": 821,
+        "suite": 500,
+        "min_stay_nights": 3
+      },
+      "red": {
+        "hotel_unit": 179,
+        "std_room": 200,
+        "studio": 257,
+        "1_bedroom": 336,
+        "2_bedroom": 618,
+        "suite": 393,
+        "min_stay_nights": 3
+      },
+      "white": {
+        "hotel_unit": 110,
+        "std_room": 125,
+        "studio": 157,
+        "1_bedroom": 209,
+        "2_bedroom": 360,
+        "suite": 243,
+        "min_stay_nights": 2
+      },
+      "blue": {
+        "hotel_unit": 84,
+        "std_room": 96,
+        "studio": 120,
+        "1_bedroom": 151,
+        "2_bedroom": 264,
+        "suite": 182,
+        "min_stay_nights": 2
+      }
+    },
+    "standard": {
+      "purple": {
+        "hotel_unit": 179,
+        "std_room": 200,
+        "studio": 257,
+        "1_bedroom": 357,
+        "2_bedroom": 643,
+        "suite": 400,
+        "min_stay_nights": 3
+      },
+      "red": {
+        "hotel_unit": 143,
+        "std_room": 161,
+        "studio": 207,
+        "1_bedroom": 268,
+        "2_bedroom": 493,
+        "suite": 314,
+        "min_stay_nights": 3
+      },
+      "white": {
+        "hotel_unit": 89,
+        "std_room": 100,
+        "studio": 129,
+        "1_bedroom": 168,
+        "2_bedroom": 293,
+        "suite": 196,
+        "min_stay_nights": 2
+      },
+      "blue": {
+        "hotel_unit": 68,
+        "std_room": 77,
+        "studio": 96,
+        "1_bedroom": 122,
+        "2_bedroom": 214,
+        "suite": 146,
+        "min_stay_nights": 2
+      }
+    }
+  }
+}

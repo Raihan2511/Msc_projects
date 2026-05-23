@@ -1,0 +1,15 @@
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+redis==5.0.1
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.23
+alembic==1.12.1
+python-dotenv==1.0.0
+pydantic==2.5.0
+httpx==0.25.2
+asyncpg
+livekit-api==0.8.2
+requests
+pandas
+beautifulsoup4
+infisicalsdk

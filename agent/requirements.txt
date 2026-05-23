@@ -1,0 +1,19 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+pipecat-ai[silero,deepgram,openai,cartesia,runner,daily,elevenlabs,azure,livekit,noisereduce]==0.0.101
+livekit-api>=0.8.2
+fastapi
+uvicorn[standard]
+python-multipart
+requests
+redis
+langchain>=0.1.0
+langchain-core>=0.1.0
+langchain-openai>=0.1.0
+langchain-anthropic>=0.1.0
+langgraph>=0.0.40
+langfuse>=2.0.0
+weaviate-client
+sentence-transformers 
+twilio
+faiss-cpu

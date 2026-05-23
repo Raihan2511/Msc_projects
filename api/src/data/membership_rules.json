@@ -1,0 +1,31 @@
+{
+  "ebony": {
+    "total_weeks_accessible": 52,
+    "base_seasons": ["purple", "red", "white", "blue"],
+    "booking_rules": {
+      "direct_booking_window_days": 120,
+      "upgrades_required": {}
+    }
+  },
+  "ivory": {
+    "total_weeks_accessible": 46,
+    "base_seasons": ["red", "white", "blue"],
+    "booking_rules": {
+      "direct_booking_window_days": 120,
+      "upgrades_required": {
+        "purple": { "type": "1UP", "booking_window_days": 15 }
+      }
+    }
+  },
+  "jade": {
+    "total_weeks_accessible": 24,
+    "base_seasons": ["white", "blue"],
+    "booking_rules": {
+      "direct_booking_window_days": 120,
+      "upgrades_required": {
+        "red": { "type": "1UP", "booking_window_days": 15 },
+        "purple": { "type": "2UP", "booking_window_days": 7 }
+      }
+    }
+  }
+}
