@@ -31,15 +31,20 @@ from src.bot.processors.langgraph import UnifiedLanggraphProcessor
 from config.config_loader import get_secrets
 from twilio.rest import Client
 
-# Twilio credentials PrediQt account
-account_sid = ""
-auth_token  = ""
+import os
+load_dotenv(override=True)
 
-twilio_client = Client(account_sid, auth_token)
+# Twilio credentials
+account_sid = os.getenv("TWILIO_ACCOUNT_SID") or os.getenv("account_sid")
+auth_token  = os.getenv("TWILIO_AUTH_TOKEN") or os.getenv("auth_token")
+
+if account_sid and auth_token:
+    twilio_client = Client(account_sid, auth_token)
+else:
+    twilio_client = None
 
 secrets = get_secrets()
 
-load_dotenv(override=True)
 logger.info("🚀 Starting Pipecat bot...")
 logger.info("Loading AI models...")
 

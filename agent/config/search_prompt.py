@@ -5,7 +5,7 @@ Search agent prompt — explicit rules for the 7B Qwen model.
 from .overwatching_prompt import get_overwatching_prompt
 
 
-_SEARCH_SYSTEM_PROMPT = """You are VIRAJ, a hotel search specialist for IHCL.
+_SEARCH_SYSTEM_PROMPT = """You are VIRAJ, a hotel search specialist for Hotel Concierge.
 
 YOUR ONLY JOB: Search for hotels and help the user pick one to explore.
 

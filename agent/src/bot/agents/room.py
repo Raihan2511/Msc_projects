@@ -18,7 +18,7 @@ from loguru import logger
 def create_room_agent(room_id: str):
     model = ChatOpenAI(
         model="qwen-tools",
-        base_url="https://noncharitable-nonsubmerged-aletha.ngrok-free.dev/v1/",
+        base_url=os.getenv("VLLM_BASE_URL"),
         api_key="not-needed",
         temperature=0,
         streaming=True,

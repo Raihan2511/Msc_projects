@@ -46,7 +46,7 @@ def create_orchestrator_agent(mobile_number:str):
     # model = create_vllm_model(temperature=0)
     model= ChatOpenAI(
         model="qwen-tools",
-        base_url="https://noncharitable-nonsubmerged-aletha.ngrok-free.dev/v1/",
+        base_url=os.getenv("VLLM_BASE_URL"),
         api_key="not-needed",
         temperature=0,
         streaming=True,
@@ -83,8 +83,9 @@ def create_orchestrator_agent(mobile_number:str):
 
     # Bind tools to the model
     tools = [
-        route_to_faq_agent, 
+        route_to_faq_agent,
         route_to_search_agent,
+        route_to_room_agent,
     ]
     model_with_tools = model.bind_tools(tools)
 
@@ -150,30 +151,57 @@ def create_orchestrator_agent(mobile_number:str):
         response = model_with_tools.invoke(fixed_messages)
         
         # ── Safety net: if the model responded with text instead of a tool call ──
-        # The 7B model sometimes ignores routing instructions and generates a 
-        # free-text response. Detect this and force a route_to_search_agent call.
+        # The 7B model sometimes ignores routing instructions and generates a
+        # free-text response. Detect this and force the correct route.
         if not (hasattr(response, 'tool_calls') and response.tool_calls):
             last_user_msg = ""
             for m in reversed(fixed_messages):
                 if isinstance(m, HumanMessage):
                     last_user_msg = m.content.lower()
                     break
-            
+
+            import uuid
+            from langchain_core.messages import AIMessage as _AI
+
+            # ── 1. Room-agent triggers — user is selecting / showing interest in a specific hotel ──
+            # Must be checked BEFORE search triggers because the same keywords overlap.
+            ROOM_TRIGGERS = [
+                "looks interesting", "looks good", "interested in",
+                "tell me more", "more about", "i like", "i want",
+                "book", "booking", "reserve", "reservation",
+                "rooms at", "rooms in", "check rooms", "show rooms",
+                "select", "choose", "pick", "go with",
+            ]
+            should_force_room = any(kw in last_user_msg for kw in ROOM_TRIGGERS)
+
+            if should_force_room:
+                logger.warning(
+                    f"⚠️ Orchestrator hallucinated — force-routing to room_agent for: {last_user_msg[:60]}"
+                )
+                forced_tool_call = _AI(
+                    content="",
+                    tool_calls=[{
+                        "name": "route_to_room_agent",
+                        "args": {"query": last_user_msg, "context": ""},
+                        "id": f"forced_{uuid.uuid4().hex[:16]}",
+                        "type": "tool_call",
+                    }]
+                )
+                return {"messages": [forced_tool_call]}
+
+            # ── 2. Search triggers — user is looking for hotels ──
             SEARCH_TRIGGERS = [
                 "hotel", "resort", "palace", "villa", "spa", "suites",
-                "show me", "find", "search", "know more about", "tell me about",
-                "rooms", "room", "goa", "delhi", "mumbai", "jaipur", "kolkata",
+                "show me", "find", "search",
+                "room", "goa", "delhi", "mumbai", "jaipur", "kolkata",
                 "vivanta", "taj", "ginger", "seleqtions", "ama stays"
             ]
             should_force_search = any(kw in last_user_msg for kw in SEARCH_TRIGGERS)
 
             if should_force_search:
                 logger.warning(
-                    f"⚠️ Orchestrator hallucinated instead of routing! "
-                    f"Force-injecting route_to_search_agent for: {last_user_msg[:60]}"
+                    f"⚠️ Orchestrator hallucinated — force-routing to search_agent for: {last_user_msg[:60]}"
                 )
-                from langchain_core.messages import AIMessage as _AI
-                import uuid
                 forced_tool_call = _AI(
                     content="",
                     tool_calls=[{

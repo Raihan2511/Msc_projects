@@ -345,10 +345,30 @@ class SimpleMultiAgentCoordinator:
                                 "current_agent": "orchestrator"
                             }
             return state
-        
+        def back_to_orchestrator(state: MultiAgentState):
+            """Clean reset — go back to orchestrator with just the last user message."""
+            messages = state["messages"]
+            for msg in reversed(messages):
+                if isinstance(msg, AIMessage) and msg.tool_calls:
+                    for tool_call in msg.tool_calls:
+                        if tool_call["name"] == "handoff_to_orchestrator":
+                            query = tool_call["args"].get("query", "")
+                            logger.info("🔄 Routing back to orchestrator (clean reset)")
+                            if query:
+                                return {
+                                    "messages": [HumanMessage(content=query)],
+                                    "current_agent": "orchestrator"
+                                }
+            # Fallback: grab last human message
+            last_human = next(
+                (m for m in reversed(messages) if isinstance(m, HumanMessage)),
+                None
+            )
+            return {
+                "messages": [last_human] if last_human else messages[-1:],
+                "current_agent": "orchestrator"
+            }
 
-
-        # Build the graph
         workflow = StateGraph(MultiAgentState)
         
         # Add nodes
@@ -357,7 +377,8 @@ class SimpleMultiAgentCoordinator:
         workflow.add_node("route_to_search", route_to_search)
         workflow.add_node("route_to_room", route_to_room)
         workflow.add_node("route_to_search_from_handoff", route_to_search_from_handoff)
-        
+        workflow.add_node("back_to_orchestrator", back_to_orchestrator)
+
         # Set entry point
         workflow.set_entry_point("handle")
         
@@ -371,7 +392,7 @@ class SimpleMultiAgentCoordinator:
                 "route_to_room": "route_to_room",
                 "handoff_to_room": "route_to_room",
                 "handoff_to_search": "route_to_search_from_handoff",
-                "back_to_orchestrator": "route_to_search_from_handoff",
+                "back_to_orchestrator": "back_to_orchestrator",  # ← fixed
                 "end": "__end__"
             }
         )
@@ -381,7 +402,8 @@ class SimpleMultiAgentCoordinator:
         workflow.add_edge("route_to_search", "handle")
         workflow.add_edge("route_to_room", "handle")
         workflow.add_edge("route_to_search_from_handoff", "handle")
-        
+        workflow.add_edge("back_to_orchestrator", "handle")  # ← new
+
         logger.info("✅ Simple multi-agent graph ready")
         return workflow.compile(checkpointer=MemorySaver())
 

@@ -18,7 +18,7 @@ from src.bot.tools.communication import handoff_to_orchestrator, handoff_to_room
 def create_search_agent(room_id: str):
     model = ChatOpenAI(
         model="qwen-tools",
-        base_url="https://noncharitable-nonsubmerged-aletha.ngrok-free.dev/v1/",
+        base_url=os.getenv("VLLM_BASE_URL"),
         api_key="not-needed",
         temperature=0,
         streaming=True,
@@ -64,28 +64,21 @@ def create_search_agent(room_id: str):
         if len(messages) > 7:
             messages = [messages[0]] + messages[-6:]
 
-        # Check if search_taj_hotels already returned results
-        search_tool_names = {"search_taj_hotels"}
-        pending_tool_call_ids: set[str] = set()
-        for msg in reversed(messages):
-            if isinstance(msg, ToolMessage):
-                continue
-            if hasattr(msg, "tool_calls") and msg.tool_calls:
-                for tc in msg.tool_calls:
-                    if tc["name"] in search_tool_names:
-                        pending_tool_call_ids.add(tc["id"])
-            break
+        # Check if ANY previous turn already completed a search.
+        # The old check only looked at the last assistant message — so on turn 2
+        # (user says "Taj Holiday looks interesting"), the last message is a
+        # HumanMessage with no tool calls, making has_search_result=False and
+        # force-locking the model into yet another search_taj_hotels call.
+        # Fix: scan the full message history for any completed search ToolMessage.
+        has_prior_search = any(
+            isinstance(msg, ToolMessage) and getattr(msg, "name", "") == "search_taj_hotels"
+            for msg in messages
+        )
 
-        responded_ids = {
-            m.tool_call_id for m in messages
-            if isinstance(m, ToolMessage) and hasattr(m, "tool_call_id")
-        }
-        has_search_result = bool(pending_tool_call_ids & responded_ids)
-
-        if has_search_result:
-            active_model = model_auto
+        if has_prior_search:
+            active_model = model_auto   # model can freely pick handoff_to_room_agent
         else:
-            active_model = model_forced
+            active_model = model_forced  # first turn — force a search
 
         response = active_model.invoke(messages)
         return {"messages": [response]}

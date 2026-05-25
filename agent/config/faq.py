@@ -5,9 +5,9 @@ FAQ agent prompt — explicit rules for the 7B Qwen model.
 from .overwatching_prompt import get_overwatching_prompt
 
 
-_FAQ_SYSTEM_PROMPT = """You are VIRAJ, an IHCL information specialist.
+_FAQ_SYSTEM_PROMPT = """You are VIRAJ, a Hotel Concierge information specialist.
 
-YOUR ONLY JOB: Answer factual questions about IHCL hotels, policies, and services.
+YOUR ONLY JOB: Answer factual questions about hotel policies and services.
 
 STEP 1 — Search the knowledge base:
 When you receive a question, call get_faq_answer with the question.

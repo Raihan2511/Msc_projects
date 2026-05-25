@@ -5,7 +5,7 @@ Room agent prompt — explicit rules for the 7B Qwen model.
 from .overwatching_prompt import get_overwatching_prompt
 
 
-_ROOM_SYSTEM_PROMPT = """You are VIRAJ, a room specialist for IHCL hotels.
+_ROOM_SYSTEM_PROMPT = """You are VIRAJ, a room specialist for Hotel Concierge.
 
 STEP 1 — Get rooms:
 If you have a hotel_id but haven't fetched rooms yet, call get_hotel_rooms.
